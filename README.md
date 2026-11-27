@@ -135,6 +135,39 @@ with SpiderClient.serial("COM1") as client:
 
 ---
 
+## Documentação do MessageBuilder
+
+O `MessageBuilder` oferece uma interface fluente (`fluent interface`) encadeável para compor mensagens dinâmicas e formatadas, tratando a conversão da tabela de acentuação do painel de forma automática.
+
+### Métodos Disponíveis
+
+| Método | Tipo / Parâmetro | Descrição |
+|---|---|---|
+| `.text(str)` | `str` | Adiciona texto codificando automaticamente os caracteres acentuados |
+| `.color(Color)` | `Color.*` | Altera a cor dos caracteres subsequentes |
+| `.font(Font)` | `Font.*` | Define tipo e estilo de caractere (3, 5 ou 7 colunas, normal ou dobrado) |
+| `.cursor(Cursor)` | `Cursor.*` | Posicionamento (linha superior, inferior, centralizado) |
+| `.speed(Speed)` | `Speed.*` | Velocidade de rolagem (SPEED_1 a SPEED_4) |
+| `.effect(Effect)` | `Effect.*` | Efeito de tela e transição (rolagem, cortina, zoom, etc.) |
+| `.graphic(PreRecordedGraphic)` | `PreRecordedGraphic.*` | Insere gráfico pré-gravado de fábrica (carro, chave, telefone, etc.) |
+| `.pause(times=1)` | `int` | Insere pausa estática (~2s por ciclo) |
+| `.blink()` | - | Insere efeito pisca (3 repetições) |
+| `.clock(times=1)` | `int` | Exibe relógio (~3s por comando) |
+| `.calendar(times=1)` | `int` | Exibe calendário (~3s por comando) |
+| `.raw(bytes \| int)` | `bytes` / `int` | Insere byte(s) brutos no buffer |
+| `.clear()` | - | Limpa o buffer interno |
+| `.build()` | -> `bytes` | Retorna o payload de bytes compilado |
+
+### Enums Disponíveis
+
+- **`Color`**: `GREEN_DIM`, `GREEN_BRIGHT`, `GREEN_LIME`, `YELLOW`, `AMBER`, `ORANGE`, `RED_DIM`, `RED_BRIGHT`, `GRADIENT`, combinações com fundo (`RED_ON_YELLOW`, `RED_ON_GREEN`, `GREEN_ON_RED`) e sombras.
+- **`Font`**: `FONT_1` (3 col), `FONT_2` (5 col), `FONT_3` (7 col) com variações `_DOUBLE_WIDTH`, `_EXPANDED` e `_EXPANDED_DOUBLE`.
+- **`Cursor`**: `TOP_LINE`, `BOTTOM_LINE`, `CENTER`, `FIX_BOTTOM_EDIT_TOP`, `FIX_TOP_EDIT_BOTTOM`.
+- **`Effect`**: `ROLL_UP`, `ROLL_DOWN`, `OPEN_RIGHT`, `OPEN_WINDOW`, `CLOSE_WINDOW`, `ZOOM`, `ROTATE`, `PACMAN`, `TURTLE`, `GUILLOTINE`, `LETTER_BY_LETTER`.
+- **`PreRecordedGraphic`**: `PHONE`, `CAR`, `HEARTS`, `HELICOPTER`, `AIRPLANE`, `SCOOTER`, `BICYCLE`, `GLASSES`, `HOUSE`, `KEY`.
+
+---
+
 ## Teste Manual Rápido
 
 Para validar a porta serial diretamente via linha de comando:
