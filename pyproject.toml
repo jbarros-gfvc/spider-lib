@@ -1,0 +1,25 @@
+[project]
+name = "spider-lib"
+version = "0.1.0"
+description = "Biblioteca Python sem dependências externas para comunicação com painéis Spider"
+readme = "README.md"
+authors = [
+    { name = "jbarros-gfvc", email = "julio@grupofvcereais.com.br" }
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+spider-lib = "spider_lib:main"
+
+[build-system]
+requires = ["uv_build>=0.13.7,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+cache-dir = "~/.cache/ruff"
