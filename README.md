@@ -166,6 +166,46 @@ O `MessageBuilder` oferece uma interface fluente (`fluent interface`) encadeáve
 - **`Effect`**: `ROLL_UP`, `ROLL_DOWN`, `OPEN_RIGHT`, `OPEN_WINDOW`, `CLOSE_WINDOW`, `ZOOM`, `ROTATE`, `PACMAN`, `TURTLE`, `GUILLOTINE`, `LETTER_BY_LETTER`.
 - **`PreRecordedGraphic`**: `PHONE`, `CAR`, `HEARTS`, `HELICOPTER`, `AIRPLANE`, `SCOOTER`, `BICYCLE`, `GLASSES`, `HOUSE`, `KEY`.
 
+### Exemplo Prático Completo
+
+Demonstração combinando posicionamento em duas linhas, alternância de fontes, cores, ícone pré-gravado, acentuação, relógio e efeito de pisca:
+
+```python
+from spider_lib import (
+    Color,
+    Cursor,
+    Effect,
+    Font,
+    MessageBuilder,
+    PreRecordedGraphic,
+    SpiderClient,
+)
+
+msg = (
+    MessageBuilder()
+    # Linha Superior: ícone de carro + texto em amarelo
+    .cursor(Cursor.TOP_LINE)
+    .font(Font.FONT_2)
+    .graphic(PreRecordedGraphic.CAR)
+    .color(Color.YELLOW)
+    .text(" BALANÇA 01")
+    # Linha Inferior: peso em destaque verde forte
+    .cursor(Cursor.BOTTOM_LINE)
+    .font(Font.FONT_2_DOUBLE_WIDTH)
+    .color(Color.GREEN_BRIGHT)
+    .text("38.450 KG")
+    # Efeito de pisca e pausa
+    .blink()
+    .pause(2)
+    # Exibe hora do painel por ~3 segundos
+    .clock()
+)
+
+# Envia via porta serial (COM1 ou /dev/ttyUSB0) por 15 segundos
+with SpiderClient.serial("COM1", baudrate=4800) as client:
+    client.send_quick_message(msg, duration_seconds=15)
+```
+
 ---
 
 ## Teste Manual Rápido
@@ -173,9 +213,12 @@ O `MessageBuilder` oferece uma interface fluente (`fluent interface`) encadeáve
 Para validar a porta serial diretamente via linha de comando:
 
 ```powershell
-# PowerShell (Windows)
+# PowerShell (Windows) - Teste simples
 $env:PYTHONPATH="src"
 uv run python -c "from spider_lib import SpiderClient; c = SpiderClient.serial('COM1', 4800); c.connect(); print('ACK:', c.send_quick_message('TESTE', duration_seconds=3)); c.disconnect()"
+
+# PowerShell (Windows) - Teste com MessageBuilder formatado
+uv run python -c "from spider_lib import SpiderClient, MessageBuilder, Color, Cursor, Effect; m = MessageBuilder().cursor(Cursor.TOP_LINE).color(Color.YELLOW).text('TESTE ').color(Color.GREEN_BRIGHT).text('OK').blink(); c = SpiderClient.serial('COM1', 4800); c.connect(); print('ACK:', c.send_quick_message(m, duration_seconds=5)); c.disconnect()"
 ```
 
 ```bash
